@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ano Novo 2027 · Beach House</title>
+<meta name="description" content="Lista colaborativa da festa de Ano Novo 2027 na beach house: convidados e o que cada um vai levar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--euc:#6F9484;--euc-d:#3F6455;--euc-l:#E3ECE7;--bg:#F4F5F5;--card:#fff;--ink:#2B3331;--mut:#7A8480;--line:#DDE2E0;--inp:#FAFBFB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--euc:#86AB9A;--euc-d:#A9C9BA;--euc-l:#26332E;--bg:#161A19;--card:#1F2523;--ink:#EDF1EF;--mut:#97A39E;--line:#333C39;--inp:#1A1F1E}}
+:root[data-theme="dark"]{--euc:#86AB9A;--euc-d:#A9C9BA;--euc-l:#26332E;--bg:#161A19;--card:#1F2523;--ink:#EDF1EF;--mut:#97A39E;--line:#333C39;--inp:#1A1F1E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:880px;margin:0 auto;padding:20px 14px 48px}
+header{background:radial-gradient(circle at 88% 0%,rgba(255,255,255,.24),transparent 55%),linear-gradient(135deg,#5E8575 0%,#3F6455 100%);color:#fff;border-radius:20px;padding:30px 24px;margin-bottom:18px}
+header small{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;font-weight:500;letter-spacing:.32em;font-size:12px;opacity:.9}
+h1{margin:8px 0 8px;font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;font-weight:700;font-size:clamp(34px,9vw,56px);line-height:1;letter-spacing:.01em}
+header p{margin:0;font-size:15px}
+.stats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.stats span{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-size:13px}
+.me{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14px}
+.me div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.me select{flex:1;min-width:200px}
+.me small{display:block;margin-top:6px;color:var(--mut)}
+.me label{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:.04em}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:18px;overflow:hidden}
+h2{margin:0;padding:14px 16px;background:var(--euc-l);color:var(--euc-d);font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:.2em;user-select:none;display:flex;justify-content:space-between;align-items:center}
+h2 .lock{font-family:"DM Sans",system-ui,sans-serif;font-size:11px;font-weight:400;letter-spacing:.04em;color:var(--mut)}
+.cols,.row{display:grid;grid-template-columns:1.1fr 1.2fr 1.7fr 32px;gap:8px;padding:8px 12px;align-items:center}
+.g .cols,.g .row{grid-template-columns:1fr 1fr 32px}
+.cols{font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-top:10px}
+.row{border-bottom:1px solid var(--line)}
+input,select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:9px;padding:8px 10px;outline:none}
+input:focus,select:focus{border-color:var(--euc);box-shadow:0 0 0 3px color-mix(in srgb,var(--euc) 28%,transparent)}
+.take{font-size:13px;color:var(--ink)}
+.pc{display:flex;gap:6px;align-items:center;min-width:0}
+.pc input{min-width:0}
+.claim{white-space:nowrap;border:1.5px solid var(--euc-d);background:var(--euc-d);color:var(--card);border-radius:9px;padding:7px 11px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.claim:not(.on){background:none;color:var(--euc-d)}
+.claim:hover{filter:brightness(1.08)}
+.claim:disabled{opacity:.5;cursor:default}
+.claim[hidden]{display:none}
+.row.open{background:color-mix(in srgb,var(--euc-l) 60%,transparent);box-shadow:inset 3px 0 0 var(--euc)}
+.add+.add{margin-top:-4px}
+.cnt{font-size:11px;color:var(--mut)}
+.del{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;border-radius:8px;height:32px}
+.del:hover{background:var(--euc-l);color:var(--euc-d)}
+.del.sure{color:#fff;background:#B5605A;font-size:11px;width:auto;padding:0 6px}
+.add{display:block;width:calc(100% - 24px);margin:10px 12px 12px;padding:10px;border:1.5px dashed var(--euc);background:none;color:var(--euc-d);border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.add:hover{background:var(--euc-l)}
+.add:disabled{opacity:.5;cursor:default}
+.empty{padding:16px;color:var(--mut);font-size:14px;text-align:center}
+#msg{display:none;background:var(--euc-l);color:var(--euc-d);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+@media(max-width:620px){.cols{display:none}
+.row{grid-template-columns:1fr 1fr 32px;grid-template-areas:"a c d" "b b b"}.row .f0{grid-area:a}.row .f1{grid-area:c}.row .f2{grid-area:b}.row .del{grid-area:d}
+.g .row{grid-template-columns:1fr 1fr 32px;grid-template-areas:"a b d"}.g .row .f0{grid-area:a}.g .row .f1{grid-area:b}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>BEACH HOUSE</small>
+  <h1>ANO NOVO 2027</h1>
+  <p>Entre na lista de convidados e escolha o que você vai levar.</p>
+  <div class="stats"><span id="sPeople">0 pessoas</span><span id="sDone">0 já escolheram</span><span id="sItems">0 itens</span></div>
+</header>
+<div id="msg"></div>
+<div id="gtop"></div>
+<div class="me">
+  <div><label for="who">Quem é você?</label><select id="who"></select></div>
+  <small id="whoHint">Escolha seu nome na lista de convidados. Se ainda não estiver nela, use Me adicionar na lista acima.</small>
+</div>
+<datalist id="people"></datalist>
+<div id="cats"></div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ============================================================
+// COLE AQUI as chaves do seu projeto Firebase (firebaseConfig)
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyBzlXTgYNhnbmy4Bn5OFfHGxS8jiXCEp94",
+  authDomain: "ano-novo-beach-house-2027.firebaseapp.com",
+  projectId: "ano-novo-beach-house-2027",
+  storageBucket: "ano-novo-beach-house-2027.firebasestorage.app",
+  messagingSenderId: "86401907496",
+  appId: "1:86401907496:web:4cfe21bd4914fd33a36e1d"
+};
+// ============================================================
+
+(function(){
+var CATS=["DECORAÇÃO E OUTROS","BEBIDA","COMIDA"];
+var FIELDS=[["item","Item","Ex.: gelo, pratos, luzes"],["spec","Especificação","Quantidade ou outros"],["person","Nome da pessoa","Quem vai levar"]];
+var db=null,canWrite=true;
+var S={items:{},guests:{}},rows={},timers={},sureT={},lists={},addBtns={};
+var catsEl=document.getElementById("cats"),msg=document.getElementById("msg"),who=document.getElementById("who");
+var me="";try{me=localStorage.getItem("a27me")||""}catch(e){}
+
+function showMsg(t){msg.textContent=t;msg.style.display=t?"block":"none"}
+function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+var SPLIT=/\s*(?:,|&|\+|\/|\se\s)\s*/i;
+function parts(s){return String(s||"").split(SPLIT).map(function(x){return x.trim()}).filter(Boolean)}
+function members(g){return parts(g.name).slice(0,1).concat(parts(g.with))}
+function glabel(g){return members(g).join(" e ")}
+function sortedGuests(){return Object.keys(S.guests).sort(function(a,b){return (S.guests[a].createdAt||0)-(S.guests[b].createdAt||0)})}
+
+// ----- camada de dados (Firestore)
+var fdb=null;
+function dbSet(col,id,data){return setDoc(doc(fdb,col,id),data)}
+function dbUpd(col,id,p){return updateDoc(doc(fdb,col,id),p)}
+function dbDel(col,id){return deleteDoc(doc(fdb,col,id))}
+function dbSub(col,cb,eb){return onSnapshot(collection(fdb,col),function(snap){cb({docs:snap.docs.map(function(d){return {id:d.id,data:function(){return d.data()}}})})},eb)}
+
+function err(e){
+  if(e&&(e.code==="quota_exceeded"||e.code==="resource-exhausted"))showMsg("Limite de registros atingido. Apague alguns para continuar.");
+  else if(e&&e.code==="invalid_argument"){canWrite=false;showMsg("Você está no modo leitura. Peça ao organizador acesso de edição para preencher.");setDisabled()}
+  else if(e&&e.code==="permission-denied")showMsg("Sem permissão para salvar. Confira as regras do Firestore.");
+  else showMsg("Não foi possível salvar agora. Tente de novo em instantes.");
+}
+function setDisabled(){
+  var off=!(db&&canWrite);
+  Object.keys(addBtns).forEach(function(k){addBtns[k].disabled=off});
+  who.disabled=off;
+  Object.keys(rows).forEach(function(k){rows[k].querySelectorAll("input").forEach(function(i){i.disabled=off})});
+}
+function save(col,id,field,val){
+  var k=col+id+field;clearTimeout(timers[k]);
+  timers[k]=setTimeout(function(){var p={};p[field]=val;dbUpd(col,id,p).catch(err)},500);
+}
+function mkDel(onOk){
+  var d=document.createElement("button");d.className="del";d.textContent="×";d.title="Remover linha";
+  d.addEventListener("click",function(){
+    if(!d.classList.contains("sure")){d.classList.add("sure");d.textContent="Apagar?";clearTimeout(sureT[d]);sureT[d]=setTimeout(function(){d.classList.remove("sure");d.textContent="×"},3000);return}
+    onOk();
+  });
+  return d;
+}
+function mkInput(cls,ph,label,max){var i=document.createElement("input");i.className=cls;i.placeholder=ph;i.maxLength=max||80;i.setAttribute("aria-label",label);return i}
+
+// ----- seções
+function section(title,cols,btnText,onAdd,cls,btn2Text,onAdd2){
+  var s=document.createElement("section");if(cls)s.className=cls;
+  var h=document.createElement("h2");h.textContent=title;
+  var lk=document.createElement("span");lk.className="lock";lk.textContent="🔒 fixo";h.appendChild(lk);
+  var c=document.createElement("div");c.className="cols";
+  cols.concat([""]).forEach(function(t){var d=document.createElement("div");d.textContent=t;c.appendChild(d)});
+  var l=document.createElement("div");
+  var b=document.createElement("button");b.className="add";b.textContent=btnText;b.disabled=true;b.addEventListener("click",onAdd);
+  s.appendChild(h);s.appendChild(c);s.appendChild(l);s.appendChild(b);
+  var b2=null;if(onAdd2){b2=document.createElement("button");b2.className="add";b2.textContent=btn2Text;b2.disabled=true;b2.addEventListener("click",onAdd2);s.appendChild(b2)}
+  (cls==="g"?document.getElementById("gtop"):catsEl).appendChild(s);
+  return {list:l,btn:b,btn2:b2};
+}
+var gs=section("CONVIDADOS",["Nome","Vou com (opcional)"],"+ Me adicionar",function(){addGuest()},"g");
+lists.guests=gs.list;addBtns.guests=gs.btn;
+CATS.forEach(function(c){
+  var x=section(c,FIELDS.map(function(f){return f[1]}),"+ Adicionar mais itens",function(){addItem(c)},"","+ Item sem responsável",function(){addItem(c,true)});
+  lists[c]=x.list;addBtns[c]=x.btn;addBtns[c+"#"]=x.btn2;
+});
+
+// ----- convidados
+function addGuest(){
+  if(!db)return;
+  var id="g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  var d={name:"",with:"",createdAt:Date.now()};
+  S.guests[id]=d;
+  if(!me)setMe(id+"|0");
+  renderAll();
+  dbSet("guests",id,d).catch(function(e){delete S.guests[id];renderAll();err(e)});
+  var r=rows["g"+id];if(r)r.querySelector("input").focus();
+}
+function makeGuestRow(id){
+  var r=document.createElement("div");r.className="row";r.dataset.id=id;
+  [["name","Seu nome","Nome"],["with","Ex.: Ciclano, Beltrano","Vou com"]].forEach(function(f,i){
+    var inp=mkInput("f"+i,f[1],f[2],60);
+    inp.addEventListener("input",function(){var g=S.guests[id];if(g){g[f[0]]=inp.value;save("guests",id,f[0],inp.value);renderMe();renderItems();renderStats()}});
+    r.appendChild(inp);
+  });
+  r.appendChild(mkDel(function(){delete S.guests[id];if(me.indexOf(id+"|")===0)setMe("");renderAll();dbDel("guests",id).catch(err)}));
+  return r;
+}
+
+// ----- ligação itens x convidados
+function firstNames(){
+  var c={};
+  sortedGuests().forEach(function(id){members(S.guests[id]).forEach(function(m){var f=norm(m).split(" ")[0];c[f]=(c[f]||0)+1})});
+  return c;
+}
+function matchGuests(text,fn){
+  var found={};
+  parts(text).forEach(function(t){
+    var n=norm(t);
+    sortedGuests().forEach(function(id){
+      members(S.guests[id]).forEach(function(m){
+        var nm=norm(m);
+        if(nm===n||(fn[n]===1&&nm.split(" ")[0]===n))found[id]=1;
+      });
+    });
+  });
+  return found;
+}
+function itemsByGuest(){
+  var fn=firstNames(),out={};
+  Object.keys(S.items).forEach(function(iid){
+    var it=S.items[iid];if(!(it.item||"").trim())return;
+    Object.keys(matchGuests(it.person,fn)).forEach(function(gid){(out[gid]=out[gid]||[]).push(it.item.trim())});
+  });
+  return out;
+}
+
+// ----- itens
+function addItem(cat,open){
+  if(!db)return;
+  var id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  var d={cat:cat,item:"",spec:"",person:open?"":myLabel(),createdAt:Date.now()};
+  S.items[id]=d;renderAll();
+  dbSet("items",id,d).catch(function(e){delete S.items[id];renderAll();err(e)});
+  var r=rows["i"+id];if(r)r.querySelector("input").focus();
+}
+function isMine(it){var l=myLabel();return !!l&&norm(it.person)===norm(l)}
+function updClaim(r,id){
+  var it=S.items[id],cb=r.querySelector(".claim");if(!it||!cb)return;
+  var empty=!(it.person||"").trim(),mine=isMine(it);
+  r.classList.toggle("open",empty&&!!(it.item||"").trim());
+  cb.hidden=!(empty||mine);
+  cb.textContent=mine?"Tirar meu nome":"Eu levo";
+  cb.classList.toggle("on",!mine);
+  cb.disabled=!(db&&canWrite);
+}
+function claim(id){
+  var it=S.items[id],r=rows["i"+id];if(!it||!db||!r)return;
+  var mine=isMine(it),l=myLabel();
+  if(!mine&&!l){showMsg("Primeiro escolha seu nome em Quem é você? (ou entre na lista de convidados).");setTimeout(function(){if(msg.textContent.indexOf("Primeiro")===0)showMsg("")},6000);who.scrollIntoView({behavior:"smooth",block:"center"});who.focus();return}
+  var v=mine?"":l;it.person=v;
+  r.querySelectorAll("input")[2].value=v;
+  updClaim(r,id);renderStats();
+  dbUpd("items",id,{person:v}).catch(err);
+}
+function makeItemRow(id){
+  var r=document.createElement("div");r.className="row";r.dataset.id=id;
+  FIELDS.forEach(function(f,i){
+    var inp=mkInput("f"+i,f[2],f[1]);if(f[0]==="person")inp.setAttribute("list","people");
+    inp.addEventListener("input",function(){var it=S.items[id];if(it){it[f[0]]=inp.value;save("items",id,f[0],inp.value);renderStats();updClaim(r,id)}});
+    if(f[0]==="person"){
+      var w=document.createElement("div");w.className="f2 pc";w.appendChild(inp);
+      var cb=document.createElement("button");cb.className="claim";cb.type="button";cb.hidden=true;
+      cb.addEventListener("click",function(){claim(id)});
+      w.appendChild(cb);r.appendChild(w);
+    }else r.appendChild(inp);
+  });
+  r.appendChild(mkDel(function(){delete S.items[id];renderAll();dbDel("items",id).catch(err)}));
+  return r;
+}
+
+// ----- "Quem é você?"
+function myGuest(){var id=me.split("|")[0];return S.guests[id]?{id:id,g:S.guests[id],i:+me.split("|")[1]||0}:null}
+function myLabel(){var m=myGuest();return m?glabel(m.g):""}
+function setMe(v){me=v;try{localStorage.setItem("a27me",v)}catch(e){}}
+who.addEventListener("change",function(){
+  setMe(who.value);renderMe();renderItems();
+});
+function renderMe(){
+  var dl=document.getElementById("people");dl.textContent="";
+  var seen={};
+  while(who.firstChild)who.removeChild(who.firstChild);
+  function opt(v,t){var o=document.createElement("option");o.value=v;o.textContent=t;who.appendChild(o)}
+  opt("","Escolha seu nome…");
+  sortedGuests().forEach(function(id){
+    var g=S.guests[id],ms=members(g);
+    ms.forEach(function(m,i){opt(id+"|"+i,m)});
+    ms.concat(ms.length>1?[glabel(g)]:[]).forEach(function(m){if(!seen[m]){seen[m]=1;var o=document.createElement("option");o.value=m;dl.appendChild(o)}});
+  });
+  who.value=myGuest()?me:"";
+  var m=myGuest();
+  document.getElementById("whoHint").textContent=m&&glabel(m.g)?"Itens novos saem com o nome: "+glabel(m.g):"Escolha seu nome na lista de convidados. Se ainda não estiver nela, use Me adicionar na lista acima.";
+}
+
+// ----- renderização
+function sync(l,ids,pre,make,update,emptyTxt){
+  var keep={};
+  ids.forEach(function(id,idx){
+    keep[pre+id]=1;
+    var r=rows[pre+id]||(rows[pre+id]=make(id));
+    update(r,id);
+    var cur=l.querySelectorAll(".row")[idx];
+    if(cur!==r)l.insertBefore(r,cur||null);
+  });
+  Array.prototype.slice.call(l.querySelectorAll(".row")).forEach(function(r){
+    var k=(l.dataset.pre||"")+r.dataset.id;
+  });
+  Object.keys(rows).forEach(function(k){if(k.indexOf(pre)===0&&!keep[k]&&rows[k].parentNode===l){rows[k].remove();delete rows[k]}});
+  var emp=l.querySelector(".empty");
+  if(!ids.length&&!emp){var e=document.createElement("div");e.className="empty";e.textContent=emptyTxt;l.appendChild(e)}
+  else if(ids.length&&emp)emp.remove();
+}
+function setVals(r,vals){
+  var ins=r.querySelectorAll("input");
+  vals.forEach(function(v,i){if(document.activeElement!==ins[i]&&ins[i].value!==(v||""))ins[i].value=v||""});
+  ins.forEach(function(i){i.disabled=!(db&&canWrite)});
+}
+function renderGuests(){
+  sync(lists.guests,sortedGuests(),"g",makeGuestRow,function(r,id){
+    var g=S.guests[id];setVals(r,[g.name,g.with]);
+  },"Ninguém na lista ainda. Seja a primeira pessoa!");
+}
+function renderItems(){
+  CATS.forEach(function(c){
+    var ids=Object.keys(S.items).filter(function(i){return S.items[i].cat===c}).sort(function(a,b){return (S.items[a].createdAt||0)-(S.items[b].createdAt||0)});
+    sync(lists[c],ids,"i",makeItemRow,function(r,id){var it=S.items[id];setVals(r,[it.item,it.spec,it.person]);updClaim(r,id)},"Nenhum item ainda. Seja a primeira pessoa!");
+  });
+}
+function renderStats(){
+  var by=itemsByGuest(),ids=sortedGuests(),pe=0,done=0;
+  ids.forEach(function(id){pe+=members(S.guests[id]).length;if(by[id])done++});
+  var n=Object.keys(S.items).filter(function(i){return (S.items[i].item||"").trim()}).length;
+  document.getElementById("sPeople").textContent=pe+(pe===1?" pessoa":" pessoas");
+  document.getElementById("sDone").textContent=done+(done===1?" convidado já escolheu":" convidados já escolheram");
+  document.getElementById("sItems").textContent=n+(n===1?" item":" itens");
+}
+function renderAll(){renderGuests();renderItems();renderMe();renderStats();setDisabled()}
+renderAll();
+
+// ----- conexão
+var loadT=setTimeout(function(){showMsg("Conectando… confira sua internet.")},10000);
+function onSnap(key){return function(snap){
+  clearTimeout(loadT);
+  if(msg.textContent.indexOf("leitura")<0)showMsg("");
+  var n={};snap.docs.forEach(function(s){n[s.id]=s.data()});
+  S[key]=n;renderAll();
+}}
+function onErr(e){clearTimeout(loadT);showMsg(e&&e.code==="permission-denied"?"Sem permissão para ler a lista. Confira as regras do Firestore.":"A conexão com a lista foi interrompida. Recarregue a página.")}
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey.indexOf("COLE")===0){
+  clearTimeout(loadT);showMsg("Falta colar as chaves do Firebase no início do script (firebaseConfig).");
+}else{
+  try{
+    fdb=getFirestore(initializeApp(firebaseConfig));db=fdb;setDisabled();
+    dbSub("items",onSnap("items"),onErr);
+    dbSub("guests",onSnap("guests"),onErr);
+  }catch(e){clearTimeout(loadT);showMsg("Não foi possível conectar à lista.")}
+}
+})();
+</script>
+</body>
+</html>
